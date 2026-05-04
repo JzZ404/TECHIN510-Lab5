@@ -15,9 +15,16 @@ CREATE TABLE equipment_items (
   routing          text NOT NULL CHECK (routing IN ('MKSP', 'IT')),
   override_routing text CHECK (override_routing IN ('MKSP', 'IT')),
   needs_review     boolean DEFAULT false,
+  item_status      text NOT NULL DEFAULT 'received'
+                   CHECK (item_status IN ('received', 'damaged', 'missing', 'needs repair', 'retired')),
   asset_id         text,
   created_at       timestamptz DEFAULT now()
 );
+
+-- If you already created equipment_items before adding item status, run this:
+-- ALTER TABLE equipment_items
+-- ADD COLUMN item_status text NOT NULL DEFAULT 'received'
+-- CHECK (item_status IN ('received', 'damaged', 'missing', 'needs repair', 'retired'));
 
 CREATE TABLE events (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),

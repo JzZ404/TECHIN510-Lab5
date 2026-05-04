@@ -24,42 +24,58 @@ export default function HistoryPage() {
       })
   }, [])
 
-  if (loading) return <p className="text-gray-500">Loading…</p>
+  if (loading) return <p className="text-slate-500">Loading…</p>
   if (error) {
     return (
-      <p className="text-red-600 bg-red-50 border border-red-200 rounded p-3">{error}</p>
+      <p className="rounded-md border border-red-200 bg-red-50 p-3 text-red-700">{error}</p>
     )
   }
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold mb-6">Import History</h1>
+    <div className="w-full max-w-5xl">
+      <div className="mb-6">
+        <p className="mb-2 text-sm font-bold uppercase tracking-wide text-[#1977f3]">
+          Saved imports
+        </p>
+        <h1 className="text-4xl font-extrabold tracking-tight text-[#14386d]">
+          Import History
+        </h1>
+      </div>
+
       {imports.length === 0 ? (
-        <p className="text-gray-500">No imports yet.</p>
+        <p className="rounded-lg border border-white/80 bg-white p-8 text-center text-slate-500 shadow-[0_24px_70px_rgba(52,110,190,0.16)]">
+          No imports yet.
+        </p>
       ) : (
-        <div className="overflow-x-auto rounded-lg border">
+        <div className="overflow-x-auto rounded-lg border border-white/80 bg-white shadow-[0_24px_70px_rgba(52,110,190,0.16)]">
           <table className="w-full text-sm">
-            <thead className="bg-gray-100 text-left">
+            <thead className="bg-[#f2f7ff] text-left text-[#14386d]">
               <tr>
-                <th className="px-4 py-3 font-medium">Filename</th>
-                <th className="px-4 py-3 font-medium">Rows</th>
-                <th className="px-4 py-3 font-medium">Date</th>
-                <th className="px-4 py-3 font-medium">Actions</th>
+                <th className="px-5 py-4 font-bold">Filename</th>
+                <th className="px-5 py-4 font-bold">Rows</th>
+                <th className="px-5 py-4 font-bold">Date</th>
+                <th className="px-5 py-4 font-bold">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y bg-white">
+            <tbody className="divide-y divide-blue-50 bg-white">
               {imports.map((imp) => (
                 <tr key={imp.id}>
-                  <td className="px-4 py-3">{imp.filename}</td>
-                  <td className="px-4 py-3">{imp.row_count}</td>
-                  <td className="px-4 py-3 text-gray-500">
+                  <td className="px-5 py-4 font-semibold text-slate-800">{imp.filename}</td>
+                  <td className="px-5 py-4 text-slate-500">{imp.row_count}</td>
+                  <td className="px-5 py-4 text-slate-500">
                     {new Date(imp.created_at).toLocaleDateString()}
                   </td>
-                  <td className="px-4 py-3 flex gap-4">
-                    <a href={`/review?import_id=${imp.id}`} className="text-blue-600 hover:underline">
+                  <td className="flex gap-4 px-5 py-4">
+                    <a
+                      href={`/review?import_id=${imp.id}`}
+                      className="font-bold text-[#1977f3] hover:underline"
+                    >
                       Review
                     </a>
-                    <a href={`/api/export/${imp.id}`} className="text-green-600 hover:underline">
+                    <a
+                      href={`/api/export/${imp.id}`}
+                      className="font-bold text-emerald-600 hover:underline"
+                    >
                       Export
                     </a>
                   </td>

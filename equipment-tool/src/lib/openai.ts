@@ -16,9 +16,25 @@ export async function cleanProductName(
       ],
       max_tokens: 60,
     })
-    const name = response.choices[0]?.message?.content?.trim() ?? rawName.slice(0, 40)
-    return { name, needsReview: false }
+
+    console.assert(
+      Array.isArray(response.choices),
+      'OpenAI response must include a choices array'
+    )
+
+    const content = response.choices[0]?.message?.content?.trim()
+
+    console.assert(
+      typeof content === 'string' && content.length > 0,
+      'OpenAI response must include non-empty message content'
+    )
+
+    if (!content) {
+      return { name: rawName.slice(0, 40).trim(), needsReview: true }
+    }
+
+    return { name: content.slice(0, 40).trim(), needsReview: content.length > 40 }
   } catch {
-    return { name: rawName.slice(0, 40), needsReview: true }
+    return { name: rawName.slice(0, 40).trim(), needsReview: true }
   }
 }

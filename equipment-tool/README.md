@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GIX Equipment Return Tool
 
-## Getting Started
+Internal Next.js + Supabase tool for cleaning returned-equipment CSVs before BlueTally import.
 
-First, run the development server:
+## Why This Stack
+
+I chose Next.js + Supabase because staff need a persistent shared workflow: uploads, cleaned item records, review overrides, and export history all need to survive across sessions.
+
+## Features
+
+- Upload CSV files with `asset_id` and `product_name` or `Description` columns.
+- Shorten long product names server-side with OpenAI.
+- Manually edit cleaned names during review.
+- Classify equipment as `IT` or `MKSP` with keyword rules.
+- Track item status as `received`, `damaged`, `missing`, `needs repair`, or `retired`.
+- Review each import and override routing when needed.
+- Export BlueTally-ready CSV files.
+- View previous imports from Supabase.
+
+## Data Schema
+
+Tables are defined in `../supabase/schema.sql`.
+
+`imports`
+
+- `id`: UUID primary key
+- `filename`: uploaded CSV filename
+- `row_count`: number of valid parsed rows
+- `created_at`: import timestamp
+
+`equipment_items`
+
+- `id`: UUID primary key
+- `import_id`: foreign key to `imports.id`
+- `original_name`: raw CSV product name
+- `cleaned_name`: OpenAI-shortened name or fallback truncation
+- `routing`: automatic route, `MKSP` or `IT`
+- `override_routing`: optional staff override, `MKSP` or `IT`
+- `needs_review`: true when OpenAI fallback or output cleanup needs review
+- `item_status`: item return status, default `received`
+- `asset_id`: optional BlueTally asset ID
+- `created_at`: row timestamp
+
+## Environment
+
+Create `.env.local` in this folder:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+OPENAI_API_KEY=...
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`OPENAI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are used only from server-side API routes.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Run Locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open http://localhost:3000.
 
-To learn more about Next.js, take a look at the following resources:
+## API Contract Tests
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+See `TESTING.md` for Component D validation results and runtime assert locations.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Responsive Check
 
-## Deploy on Vercel
+Checked at iPhone-width layout. The review/history tables use horizontal scrolling so staff can still inspect long product names and routing controls on narrow screens. The upload form and primary buttons remain tappable at phone width.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set the same environment variables in Vercel before deploying. Confirm `.env.local` is not committed and no secrets are hardcoded in source files.

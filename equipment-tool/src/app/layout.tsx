@@ -12,12 +12,31 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-gray-50 min-h-screen`}>
-        <nav className="bg-white border-b px-6 py-4 flex gap-6">
-          <a href="/" className="font-semibold text-gray-900 hover:text-blue-600">Upload</a>
-          <a href="/history" className="text-gray-500 hover:text-gray-900">History</a>
+      <body className={`${inter.className} min-h-screen bg-[#eef5ff] text-slate-900`}>
+        <nav className="px-4 py-5">
+          <div className="mx-auto flex max-w-5xl items-center justify-between rounded-lg border border-white/80 bg-white/90 px-5 py-3 shadow-[0_18px_45px_rgba(52,110,190,0.12)] backdrop-blur">
+            <a href="/" className="text-base font-extrabold tracking-tight text-[#14386d]">
+              GIX Returns
+            </a>
+            <div className="flex gap-2">
+              <a
+                href="/"
+                className="rounded-md px-3 py-2 text-sm font-semibold text-[#1977f3] hover:bg-blue-50"
+              >
+                Upload
+              </a>
+              <a
+                href="/history"
+                className="rounded-md px-3 py-2 text-sm font-semibold text-slate-500 hover:bg-blue-50 hover:text-[#1977f3]"
+              >
+                History
+              </a>
+            </div>
+          </div>
         </nav>
-        <main className="max-w-4xl mx-auto px-4 py-8">{children}</main>
+        <main className="mx-auto flex w-full max-w-6xl justify-center px-4 py-8 sm:py-12">
+          {children}
+        </main>
       </body>
     </html>
   )

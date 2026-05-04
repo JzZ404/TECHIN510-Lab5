@@ -40,31 +40,54 @@ export default function UploadPage() {
   }
 
   return (
-    <div className="max-w-xl">
-      <h1 className="text-2xl font-bold mb-2">Equipment Return Upload</h1>
-      <p className="text-gray-500 mb-6 text-sm">
-        Upload a CSV with columns{' '}
-        <code className="bg-gray-100 px-1 rounded">asset_id</code> and{' '}
-        <code className="bg-gray-100 px-1 rounded">product_name</code> (or Description).
-      </p>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center bg-white">
+    <div className="w-full max-w-2xl">
+      <div className="mb-6">
+        <p className="mb-2 text-sm font-bold uppercase tracking-wide text-[#1977f3]">
+          BlueTally prep
+        </p>
+        <h1 className="text-4xl font-extrabold tracking-tight text-[#14386d]">
+          Equipment Return Upload
+        </h1>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-500">
+          Upload a CSV with columns{' '}
+          <code className="rounded bg-white px-1.5 py-0.5 text-[#14386d] shadow-sm">asset_id</code>{' '}
+          and{' '}
+          <code className="rounded bg-white px-1.5 py-0.5 text-[#14386d] shadow-sm">
+            product_name
+          </code>{' '}
+          or Description.
+        </p>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="rounded-lg border border-white/80 bg-white p-6 shadow-[0_24px_70px_rgba(52,110,190,0.16)] sm:p-8"
+      >
+        <div className="rounded-lg border-2 border-dashed border-blue-100 bg-[#f8fbff] p-8 text-center">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-lg bg-blue-50 text-3xl font-bold text-[#1977f3]">
+            CSV
+          </div>
+          <p className="mb-5 text-sm font-semibold text-[#14386d]">
+            Select the returned equipment CSV
+          </p>
           <input
             ref={fileRef}
             type="file"
             accept=".csv"
-            className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+            className="block w-full text-sm text-slate-500 file:mr-4 file:rounded-md file:border-0 file:bg-[#1977f3] file:px-4 file:py-2.5 file:font-semibold file:text-white hover:file:bg-[#0f63d8]"
           />
         </div>
+
         {error && (
-          <p className="text-red-600 text-sm bg-red-50 border border-red-200 rounded p-3">
+          <p className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
             {error}
           </p>
         )}
+
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+          className="mt-5 w-full rounded-md bg-[#1977f3] px-4 py-3 font-bold text-white shadow-[0_14px_28px_rgba(25,119,243,0.28)] hover:bg-[#0f63d8] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? 'Processing…' : 'Process CSV'}
         </button>

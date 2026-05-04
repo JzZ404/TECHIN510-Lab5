@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
   const items = await Promise.all(
     rows.map(async (row) => {
       const { name: cleaned_name, needsReview } = await cleanProductName(row.product_name)
-      const routing = classifyRouting(cleaned_name)
+      const routing = classifyRouting(row.product_name)
       return {
         import_id: importRecord.id,
         original_name: row.product_name,
